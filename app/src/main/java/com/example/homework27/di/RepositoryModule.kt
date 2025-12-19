@@ -1,7 +1,9 @@
 package com.example.homework27.di
 
 import com.example.homework27.data.repository.SubjectRepositoryImpl
+import com.example.homework27.data.repository.TutorRepositoryImpl
 import com.example.homework27.domain.repository.SubjectRepository
+import com.example.homework27.domain.repository.TutorRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -18,4 +20,9 @@ abstract class RepositoryModule {
         subjectRepositoryImpl: SubjectRepositoryImpl
     ): SubjectRepository
 
+    @Binds
+    @Singleton
+    abstract fun bindTutorRepository(
+        tutorRepositoryImpl: TutorRepositoryImpl
+    ): TutorRepository
 }

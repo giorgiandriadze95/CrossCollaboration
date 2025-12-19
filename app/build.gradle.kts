@@ -47,8 +47,7 @@ android {
 }
 
 dependencies {
-    implementation(libs.firebase.database)
-    implementation(libs.google.firebase.firestore)
+
     //room
     val room_version = "2.8.4"
     implementation(libs.androidx.room.runtime)
@@ -56,10 +55,11 @@ dependencies {
    /* ეს წავშალე
     annotationProcessor(libs.androidx.room.compiler) */
 
+    //firebase
+    implementation(platform("com.google.firebase:firebase-bom:32.7.4"))
+    implementation("com.google.firebase:firebase-firestore-ktx")
 
-    implementation(platform("com.google.firebase:firebase-bom:34.7.0"))
-    implementation("com.google.firebase:firebase-analytics")
-    implementation(libs.firebase.firestore)
+
 
     implementation(libs.circleimageview)
     implementation(libs.moshi.kotlin)
