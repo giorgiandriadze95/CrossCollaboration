@@ -3,26 +3,53 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/registerFragment">
+    app:startDestination="@id/splashFragment">
 
     <fragment
         android:id="@+id/splashFragment"
         android:name="com.example.homework27.presentation.screen.splash.SplashFragment"
         android:label="fragment_splash"
-        tools:layout="@layout/fragment_splash" />
+        tools:layout="@layout/fragment_splash" >
+        <action
+            android:id="@+id/action_splashFragment_to_authorizationFragment"
+            app:destination="@id/authorizationFragment" />
+    </fragment>
     <fragment
         android:id="@+id/authorizationFragment"
         android:name="com.example.homework27.presentation.screen.authorization.AuthorizationFragment"
         android:label="fragment_authorization"
-        tools:layout="@layout/fragment_authorization" />
+        tools:layout="@layout/fragment_authorization" >
+        <action
+            android:id="@+id/action_authorizationFragment_to_studentRegisterFragment"
+            app:destination="@id/studentRegisterFragment" />
+        <action
+            android:id="@+id/action_authorizationFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+        <action
+            android:id="@+id/action_authorizationFragment_to_tutorListFragment"
+            app:destination="@id/tutorListFragment" />
+    </fragment>
     <fragment
         android:id="@+id/registerFragment"
         android:name="com.example.homework27.presentation.screen.tutorregister.RegisterFragment"
         android:label="fragment_register"
-        tools:layout="@layout/fragment_register" />
+        tools:layout="@layout/fragment_register" >
+        <action
+            android:id="@+id/action_registerFragment_to_authorizationFragment"
+            app:destination="@id/authorizationFragment" />
+    </fragment>
     <fragment
         android:id="@+id/tutorListFragment"
         android:name="com.example.homework27.presentation.screen.tutorlist.TutorListFragment"
         android:label="fragment_tutor_list"
         tools:layout="@layout/fragment_tutor_list" />
+    <fragment
+        android:id="@+id/studentRegisterFragment"
+        android:name="com.example.homework27.presentation.screen.studentregister.StudentRegisterFragment"
+        android:label="fragment_student_register"
+        tools:layout="@layout/fragment_student_register" >
+        <action
+            android:id="@+id/action_studentRegisterFragment_to_authorizationFragment"
+            app:destination="@id/authorizationFragment" />
+    </fragment>
 </navigation>

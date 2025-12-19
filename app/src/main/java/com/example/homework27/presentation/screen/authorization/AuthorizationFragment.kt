@@ -1,60 +1,66 @@
 package com.example.homework27.presentation.screen.authorization
 
-import android.os.Bundle
-import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import com.example.homework27.R
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
+import com.example.homework27.databinding.FragmentAuthorizationBinding
+import com.example.homework27.extension.showSnackBar
+import com.example.homework27.presentation.common.BaseFragment
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
+@AndroidEntryPoint
+class AuthorizationFragment :
+    BaseFragment<FragmentAuthorizationBinding>(FragmentAuthorizationBinding::inflate) {
 
-/**
- * A simple [Fragment] subclass.
- * Use the [AuthorizationFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
-class AuthorizationFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
+    private val viewModel: AuthorizationViewModel by viewModels()
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
+    override fun bind() {
+        collectSideEffects()
+    }
+
+    override fun listeners() = with(binding) {
+
+        btnLogin.setOnClickListener {
+            viewModel.onEvent(
+                AuthorizationEvent.Login(
+                    email = etEmail.text.toString(),
+                    password = etPassword.text.toString()
+                )
+            )
+        }
+
+        btnTutorRegister.setOnClickListener {
+            findNavController().navigate(
+                AuthorizationFragmentDirections
+                    .actionAuthorizationFragmentToRegisterFragment()
+            )
+        }
+
+        btnStudentRegister.setOnClickListener {
+            findNavController().navigate(
+                AuthorizationFragmentDirections
+                    .actionAuthorizationFragmentToStudentRegisterFragment()
+            )
         }
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_authorization, container, false)
-    }
+    private fun collectSideEffects() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewModel.sideEffect.collect { effect ->
+                when (effect) {
+                    is AuthorizationSideEffect.ShowSnackBar -> {
+                        binding.root.showSnackBar(effect.message)
+                    }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment AuthorizationFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            AuthorizationFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
+                    AuthorizationSideEffect.NavigateToTutorList -> {
+                        findNavController().navigate(
+                            AuthorizationFragmentDirections
+                                .actionAuthorizationFragmentToTutorListFragment()
+                        )
+                    }
                 }
             }
+        }
     }
 }
