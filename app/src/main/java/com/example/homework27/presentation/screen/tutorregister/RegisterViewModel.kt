@@ -1,4 +1,4 @@
-package com.example.homework27.presentation.screen.register
+package com.example.homework27.presentation.screen.tutorregister
 
 import androidx.lifecycle.viewModelScope
 import com.example.homework27.domain.repository.SubjectRepository

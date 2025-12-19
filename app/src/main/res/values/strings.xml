@@ -22,4 +22,10 @@
     <string name="map">რუკა</string>
     <string name="choose">არჩევა</string>
     <string name="subjectdescription">საგანი</string>
+    <string name="registerstudent">რეგისტრაცია</string>
+    <string name="studentpassword">პაროლი</string>
+    <string name="studentemail">ელ. ფოსტა</string>
+    <string name="tutorregister">რეპეტიტორის რეგისტრაცია</string>
+    <string name="studentregister">მოსწავლის რეგისტრაცია</string>
+    <string name="registerstudenttitle">მოსწავლის რეგისტრაცია</string>
 </resources>

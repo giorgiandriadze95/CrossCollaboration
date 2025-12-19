@@ -140,10 +140,10 @@
         app:layout_constraintEnd_toEndOf="@id/login_button" />
 
     <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/btnRegister"
+        android:id="@+id/btnTutorRegister"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="@string/register"
+        android:text="@string/tutorregister"
         android:textSize="18sp"
         android:textStyle="bold"
         android:textColor="@color/blue"
@@ -151,6 +151,21 @@
         android:paddingVertical="12dp"
         android:layout_marginTop="24dp"
         app:layout_constraintTop_toBottomOf="@id/tvOr"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnStudentRegister"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="@string/studentregister"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@color/blue"
+        android:background="@drawable/rounded_outlined_button"
+        android:paddingVertical="12dp"
+        app:layout_constraintTop_toBottomOf="@id/btnTutorRegister"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 

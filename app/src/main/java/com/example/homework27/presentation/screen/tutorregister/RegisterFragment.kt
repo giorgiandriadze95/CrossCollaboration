@@ -1,4 +1,4 @@
-package com.example.homework27.presentation.screen.register
+package com.example.homework27.presentation.screen.tutorregister
 
 import android.widget.ArrayAdapter
 import androidx.fragment.app.viewModels
