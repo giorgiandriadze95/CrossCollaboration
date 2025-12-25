@@ -13,6 +13,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Homework27"
+rootProject.name = "CrossCollaboration"
 include(":app")
  

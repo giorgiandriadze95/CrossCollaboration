@@ -10,7 +10,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.homework27"
+    namespace = "com.example.crosscollaboration"
     compileSdk = 36
 
     defaultConfig {
@@ -60,6 +60,8 @@ dependencies {
     implementation("com.google.firebase:firebase-firestore-ktx")
     implementation("com.google.firebase:firebase-auth-ktx")
 
+    //Gson
+    implementation("com.squareup.retrofit2:converter-gson:3.0.0")
 
 
 
